@@ -1,0 +1,17 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+
+experiment_name: SKCT_727823TUAM003_Covid19SeverityPrediction
+
+jobs:
+  data_prep:
+    command: python data_prep.py
+    compute: azureml:cpu-cluster
+
+  train:
+    command: python train_pipeline.py
+    compute: azureml:cpu-cluster
+
+  evaluate:
+    command: python evaluate.py
+    compute: azureml:cpu-cluster
